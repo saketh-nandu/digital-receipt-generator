@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    @apply bg-stone-100 text-stone-800 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.98] focus-visible:ring-emerald-500 shadow-sm;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-stone-700 border border-stone-300 hover:bg-stone-50 active:scale-[0.98] focus-visible:ring-stone-400;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 active:scale-[0.98] focus-visible:ring-red-500;
+  }
+  .btn-ghost {
+    @apply btn text-stone-600 hover:bg-stone-200/70 focus-visible:ring-stone-400;
+  }
+  .card {
+    @apply rounded-2xl bg-white border border-stone-200/80 shadow-sm;
+  }
+  .input {
+    @apply w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-800 placeholder-stone-400 transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20;
+  }
+  .label {
+    @apply block text-sm font-medium text-stone-600 mb-1.5;
+  }
+  .stat-num {
+    @apply text-2xl font-bold text-stone-800 tabular-nums;
+  }
+}
+
+/* Receipt print styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-receipt, #print-receipt * {
+    visibility: visible;
+  }
+  #print-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  /* Un-hide ancestors of the receipt so it renders in print */
+  .print-ancestor {
+    display: block !important;
+    visibility: hidden;
+    position: static;
+    background: #fff;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    max-height: none;
+    overflow: visible;
+    backdrop-filter: none;
+    z-index: auto;
+  }
+  @page {
+    margin: 8mm;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
